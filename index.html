@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🌌 SHADOW MARKET</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* GLOBAL */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  background: radial-gradient(circle at top,#0a0a0a,#000);
+  color:white;
+  overflow-x:hidden;
+}
+
+/* FONDO ANIMADO */
+body::before{
+  content:"";
+  position:fixed;
+  width:200%;
+  height:200%;
+  background: linear-gradient(45deg,#00ffff22,#ff00ff22,#00ffcc22);
+  animation: moveBg 10s linear infinite;
+  z-index:-1;
+}
+
+@keyframes moveBg{
+  0%{transform:translate(0,0)}
+  50%{transform:translate(-25%,-25%)}
+  100%{transform:translate(0,0)}
+}
+
+/* HEADER */
+header{
+  text-align:center;
+  padding:30px;
+  font-size:35px;
+  font-weight:700;
+  background:rgba(0,0,0,0.7);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid #00ffff33;
+  text-shadow:0 0 10px #00ffff;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+  padding:30px;
+}
+
+/* CARD ULTRA PRO */
+.card{
+  background:rgba(255,255,255,0.05);
+  border-radius:20px;
+  padding:20px;
+  backdrop-filter:blur(15px);
+  border:1px solid rgba(255,255,255,0.1);
+  transition:0.4s;
+  position:relative;
+  overflow:hidden;
+}
+
+.card:hover{
+  transform:translateY(-10px) scale(1.03);
+  box-shadow:0 0 30px #00ffff55;
+}
+
+/* EFECTO BRILLO */
+.card::before{
+  content:"";
+  position:absolute;
+  width:200%;
+  height:200%;
+  background:linear-gradient(120deg,transparent,#00ffff33,transparent);
+  transform:rotate(25deg);
+  top:-150%;
+  left:-150%;
+  transition:0.5s;
+}
+
+.card:hover::before{
+  top:100%;
+  left:100%;
+}
+
+/* IMG */
+.card img{
+  width:100%;
+  border-radius:15px;
+  margin-bottom:10px;
+}
+
+/* TEXT */
+.card h2{
+  font-size:22px;
+  margin-bottom:5px;
+}
+
+.card p{
+  opacity:0.7;
+  font-size:14px;
+}
+
+.price{
+  margin-top:10px;
+  font-size:20px;
+  color:#00ffcc;
+  font-weight:bold;
+}
+
+/* BOTONES */
+button{
+  width:100%;
+  margin-top:10px;
+  padding:12px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:600;
+  transition:0.3s;
+}
+
+/* BOTON NEON */
+.buy{
+  background:linear-gradient(45deg,#00ffcc,#00ffff);
+  color:black;
+}
+
+.buy:hover{
+  box-shadow:0 0 15px #00ffff;
+}
+
+/* DISCORD */
+.dm{
+  background:#5865F2;
+  color:white;
+}
+
+.dm:hover{
+  background:#4752c4;
+}
+
+/* VIEW */
+.view{
+  background:transparent;
+  border:1px solid #00ffff;
+  color:#00ffff;
+}
+
+.view:hover{
+  background:#00ffff;
+  color:black;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:20px;
+  background:rgba(0,0,0,0.8);
+  border-top:1px solid #00ffff33;
+}
+
+/* BOTON ADMIN (solo tú lo usas luego con login) */
+.admin{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#ff00ff;
+  color:white;
+  padding:15px;
+  border-radius:50%;
+  font-size:20px;
+  cursor:pointer;
+  box-shadow:0 0 20px #ff00ff;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>🌌 SHADOW MARKET</header>
+
+<div class="grid">
+
+<div class="card">
+<img src="https://via.placeholder.com/400x200">
+<h2>Server Basic</h2>
+<p>Perfecto para comunidades gaming</p>
+<div class="price">S/ 3</div>
+<button class="view" onclick="ver()">👁 Vista</button>
+<button class="buy" onclick="join()">Entrar al Server</button>
+<button class="dm" onclick="dm()">Comprar por DM</button>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/400x200">
+<h2>Server Pro</h2>
+<p>Diseño avanzado + bots</p>
+<div class="price">Boost x2</div>
+<button class="view" onclick="ver()">👁 Vista</button>
+<button class="buy" onclick="join()">Entrar al Server</button>
+<button class="dm" onclick="dm()">Comprar por DM</button>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/400x200">
+<h2>Anime Community</h2>
+<p>Servidor estilo anime completo</p>
+<div class="price">Boost x5</div>
+<button class="view" onclick="ver()">👁 Vista</button>
+<button class="buy" onclick="join()">Entrar</button>
+<button class="dm" onclick="dm()">Comprar por DM</button>
+</div>
+
+</div>
+
+<footer>💬 Contacto por Discord obligatorio</footer>
+
+<!-- BOTON ADMIN -->
+<div class="admin" onclick="crear()">+</div>
+
+<script>
+
+function join(){
+  window.open("https://discord.gg/mS7XCMp5");
+}
+
+function dm(){
+  window.open("https://discord.com/users/1452702301042118759");
+}
+
+function ver(){
+  alert("Aquí puedes poner preview con imágenes o video 🔥");
+}
+
+/* BOTON CREAR SOLO ADMIN */
+function crear(){
+  let pass = prompt("Ingrese contraseña admin:");
+
+  if(pass === "1234"){ // CAMBIA ESTO
+    alert("Acceso permitido 🔥 Aquí luego puedes crear templates");
+  }else{
+    alert("Acceso denegado ❌");
+  }
+}
+
+</script>
+
+</body>
+</html>
